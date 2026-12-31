@@ -1,26 +1,196 @@
-@import "tailwindcss";
+/* hallmark-stamp: theme=custom-siteops genre=editorial scope=page font=Figtree+GeistMono palette=#254D3B/#86A78E/#F8F7F2/#171C19 */
+/* critique: Architectural Swiss editorial system with forest green, muted sage, warm ivory paper, and deep ink. */
+/* waive: none */
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-heading: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --color-site-forest: var(--site-forest);
+  --color-site-forest-deep: var(--site-forest-deep);
+  --color-site-sage: var(--site-sage);
+  --color-site-sage-soft: var(--site-sage-soft);
+  --color-site-ivory: var(--site-ivory);
+  --color-site-ivory-warm: var(--site-ivory-warm);
+  --color-site-ink: var(--site-ink);
+  --color-site-ink-muted: var(--site-ink-muted);
+  --color-site-rule: var(--site-rule);
+  --color-site-rule-dark: var(--site-rule-dark);
+  --color-site-surface-dark: var(--site-surface-dark);
+  --color-site-surface-dark-elevated: var(--site-surface-dark-elevated);
+  --color-site-white: var(--site-white);
+  --color-site-danger-soft: var(--site-danger-soft);
+  --color-site-danger: var(--site-danger);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  /* SiteOps Brand Palette */
+  --site-forest: #254d3b;
+  --site-forest-deep: #1b382b;
+  --site-sage: #86a78e;
+  --site-sage-soft: #e6ece7;
+  --site-ivory: #f8f7f2;
+  --site-ivory-warm: #f1efe7;
+  --site-ink: #171c19;
+  --site-ink-muted: #4b544e;
+  --site-rule: rgba(23, 28, 25, 0.14);
+  --site-rule-dark: rgba(248, 247, 242, 0.16);
+  --site-surface-dark: #141916;
+  --site-surface-dark-elevated: #1c241f;
+  --site-white: #ffffff;
+  --site-danger-soft: #f5ebe8;
+  --site-danger: #8c3b2b;
+
+  /* Base shadcn tokens aligned to SiteOps */
+  --background: var(--site-ivory);
+  --foreground: var(--site-ink);
+  --card: var(--site-white);
+  --card-foreground: var(--site-ink);
+  --popover: var(--site-white);
+  --popover-foreground: var(--site-ink);
+  --primary: var(--site-forest);
+  --primary-foreground: var(--site-ivory);
+  --secondary: var(--site-ivory-warm);
+  --secondary-foreground: var(--site-ink);
+  --muted: var(--site-ivory-warm);
+  --muted-foreground: var(--site-ink-muted);
+  --accent: var(--site-sage-soft);
+  --accent-foreground: var(--site-forest);
+  --destructive: var(--site-danger);
+  --border: var(--site-rule);
+  --input: var(--site-rule);
+  --ring: var(--site-forest);
+  --chart-1: #254d3b;
+  --chart-2: #86a78e;
+  --chart-3: #4b544e;
+  --chart-4: #b9cbbd;
+  --chart-5: #171c19;
+  --radius: 0.25rem;
+  --sidebar: var(--site-ivory-warm);
+  --sidebar-foreground: var(--site-ink);
+  --sidebar-primary: var(--site-forest);
+  --sidebar-primary-foreground: var(--site-ivory);
+  --sidebar-accent: var(--site-sage-soft);
+  --sidebar-accent-foreground: var(--site-forest);
+  --sidebar-border: var(--site-rule);
+  --sidebar-ring: var(--site-forest);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    overflow-x: clip;
+    scroll-behavior: smooth;
+    background-color: var(--site-ivory);
+    color: var(--site-ink);
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--site-ivory);
+    color: var(--site-ink);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--site-forest);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    overflow-wrap: break-word;
+    min-width: 0;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Architectural subtle blueprint grid background */
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, var(--site-rule) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--site-rule) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.blueprint-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(248, 247, 242, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(248, 247, 242, 0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Overflow mask helper for editorial headline reveals */
+.mask-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+
+/* Focus visible override on dark sections */
+.on-dark :focus-visible {
+  outline-color: var(--site-ivory);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
