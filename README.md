@@ -1,6 +1,16 @@
-# SiteOps
+<p align="center">
+  <img src="./public/siteops-logo.png" alt="SiteOps Logo" width="260" />
+</p>
 
-**Construction Marketplace Operations Platform** — built for discovering, onboarding, verifying, matching, and managing specialist subcontractors across construction projects inside one connected workspace.
+<h1 align="center">SiteOps</h1>
+
+<p align="center">
+  <strong>Construction Marketplace Operations Platform</strong> — built for discovering, onboarding, verifying, matching, and managing specialist subcontractors inside one connected workspace.
+</p>
+
+<p align="center">
+  <strong>Free to use:</strong> This UI/UX is completely free — anyone is welcome to use, learn from, adapt, and build on it.
+</p>
 
 > **Demo Notice:** This is a frontend-only engineering showcase powered by deterministic synthetic datasets (German commercial construction markets, `.example.invalid` emails). No real customer data, authentication backend, external email delivery, or production database is connected.
 
@@ -85,6 +95,12 @@ npm run start   # Serve the production build
 - **Next.js 16 Ready** — Uses `preload` + `fetchPriority="high"` on the hero image, `<Suspense>` boundaries around `usePathname()` / `useSearchParams()` / async `params`, and zero hydration mismatches.
 - **CSV Safety** — Activity log CSV exports neutralize formula-injection prefixes (`=`, `+`, `-`, `@`, tab, CR).
 - **Accessibility** — Semantic landmarks, `:focus-visible` states, `aria-*` controls, Escape-to-close dialogs/drawers, icon + text status badges (never color alone), and `prefers-reduced-motion` guards.
+
+---
+
+## Free to Use
+
+This UI/UX is **100% free** — anyone can use, fork, customize, or reuse the layouts, components, and design system for personal, portfolio, learning, or commercial projects. Attribution to SiteOps / this repository is appreciated but not required.
 
 ---
 
